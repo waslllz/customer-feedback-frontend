@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span>💬</span> FeedbackApp
+  </div>
+  <div class="navbar-user">
+    <span>Hello, <strong>{{ userName }}</strong></span>
+    <button class="btn-logout" (click)="onLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="page-container">
+  <h1 class="page-title">My Feedback</h1>
+  <p class="page-subtitle">Track your submitted feedback and responses</p>
+
+  <a routerLink="/feedback" class="btn-new">+ Submit New Feedback</a>
+
+  <div *ngIf="feedbacks.length === 0" class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>No feedback submitted yet</p>
+  </div>
+
+  <div *ngFor="let f of feedbacks" class="feedback-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+      <div class="stars">{{ getStars(f.rating) }}</div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <span class="badge" [ngClass]="{
+          'badge-new': f.status === 'NEW',
+          'badge-progress': f.status === 'IN_PROGRESS',
+          'badge-resolved': f.status === 'RESOLVED'
+        }">{{ f.status }}</span>
+        <span style="font-size:0.8rem; color:#64748b;">{{ f.createdAt | date }}</span>
+      </div>
+    </div>
+
+    <p style="color:#374151; margin-bottom:12px;">{{ f.comment }}</p>
+
+    <div *ngIf="f.adminResponse" class="response-box">
+      <span style="font-size:0.8rem; font-weight:600; color:#2563eb;">💬 Admin Response</span>
+      <p style="color:#374151; margin-top:6px; font-size:0.9rem;">{{ f.adminResponse }}</p>
+    </div>
+  </div>
+</div>
